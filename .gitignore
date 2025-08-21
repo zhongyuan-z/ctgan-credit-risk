@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env / build
+.venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Data & outputs
+data/*.csv
+!data/sample_small.csv   # keep a tiny public sample only (optional)
+artifacts/
+artifacts/**
+
+# Jupyter
+.ipynb_checkpoints/
