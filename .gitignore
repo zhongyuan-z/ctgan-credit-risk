@@ -18,7 +18,7 @@ dist/
 
 # Data & outputs
 data/*.csv
-!data/sample_small.csv   # keep a tiny public sample only (optional)
+!data/sample_small.csv
 artifacts/
 artifacts/**
 

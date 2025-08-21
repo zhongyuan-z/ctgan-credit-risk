@@ -172,13 +172,13 @@ def train_ctgan(train_df, target, epochs, batch_size):
     return synth
 
 def sample_conditional(synth, target, n_rows, ratio):
-    n1 = int(n_rows * ratio); n0 = n_rows - n1
-    s1 = synth.sample_conditions(
-        conditions=pd.DataFrame([{target: 1}] * n1)
-    )
-    s0 = synth.sample_conditions(
-        conditions=pd.DataFrame([{target: 0}] * n0)
-    )
+    """Sample conditionally using SDV>=1.24 API (CTGANSynthesizer.sample_from_conditions)."""
+    n1 = int(n_rows * ratio)
+    n0 = n_rows - n1
+    cond1 = pd.DataFrame({target: [1] * n1})
+    cond0 = pd.DataFrame({target: [0] * n0})
+    s1 = synth.sample_from_conditions(conditions=cond1)
+    s0 = synth.sample_from_conditions(conditions=cond0)
     return pd.concat([s1, s0], ignore_index=True)
 
 def privacy_checks(real, synth):
